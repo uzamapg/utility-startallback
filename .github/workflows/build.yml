@@ -1,0 +1,18 @@
+name: Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build
+        run: msbuild SABActivator.sln /p:Configuration=Release /p:Platform="Any CPU" /m /v:minimal
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SABActivator-Release
+          path: bin/Release/
